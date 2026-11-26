@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Simulateur · Opération 11</title>
+<style>
+:root{--ink:#10233f;--muted:#5b6b7f;--line:#d6e6e4;--bg:#f2f7f7;--accent:#2a9d8f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+header{background:var(--ink);color:#fff;padding:16px 22px}header small{color:#b9d6d2}
+main{padding:20px 22px;display:grid;gap:16px;max-width:760px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:160px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.big{font-size:24px;font-weight:700;color:var(--accent)}.muted{color:var(--muted);font-size:13px}
+button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+</style></head><body>
+<header><b>Simulateur d'investissement · Opération 11</b><br><small>Démo, chiffres fictifs · préparé pour {{viewer}}</small></header>
+<main>
+<div class="card"><div class="row">
+<div><label for="parts">Nombre de parts</label><input id="parts" type="number" min="20" step="1" value="40"></div>
+<div><label for="amount">Montant (€)</label><input id="amount" type="number" min="1000" step="50" value="2000"></div>
+<button id="round" type="button">Arrondir</button>
+</div><p class="muted">Prix par part : 50 €, frais compris. Minimum : 20 parts (1 000 €). Allocation : {{scenario:alloc}}.</p></div>
+<div class="card"><p class="muted">Valeur indicative à la sortie selon le multiple obtenu :</p>
+<table><thead><tr><th>Scénario</th><th>Multiple</th><th>Valeur</th><th>Gain brut</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted">Scénarios illustratifs, sans garantie. Le capital investi peut être perdu.</p></div>
+<div class="card"><span class="muted">Montant investi</span><div class="big" id="total">2 000 €</div></div>
+</main>
+<script>
+const P=50,fmt=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const parts=document.getElementById('parts'),amount=document.getElementById('amount');
+function render(){const n=Math.max(0,Math.floor(+parts.value||0)),inv=n*P;document.getElementById('total').textContent=fmt(inv);
+document.getElementById('rows').innerHTML=[['Prudent',1.2],['Central',2],['Favorable',3.5]].map(([l,m])=>'<tr><td>'+l+'</td><td>× '+String(m).replace('.',',')+'</td><td>'+fmt(inv*m)+'</td><td>'+fmt(inv*m-inv)+'</td></tr>').join('')}
+parts.oninput=()=>{amount.value=Math.floor(+parts.value||0)*P;render()};
+amount.oninput=()=>{parts.value=Math.floor((+amount.value||0)/P);render()};
+amount.onblur=()=>{amount.value=Math.floor((+amount.value||0)/P)*P};
+document.getElementById('round').onclick=()=>{parts.value=Math.max(20,Math.round((+parts.value||0)/10)*10);amount.value=parts.value*P;render()};
+render();
+</script>
+<!-- {{founders}} -->
+</body></html>
