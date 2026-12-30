@@ -5,3 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Déclaré explicitement : sans ce runtime, Netlify publie `.next` comme de simples fichiers et chaque page renvoie une 404.
+# Version volontairement non figée : Netlify fournit la version à jour à chaque build.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
